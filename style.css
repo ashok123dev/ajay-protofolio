@@ -1,3 +1,9 @@
+/* =====================================================
+   AJAY PORTFOLIO - style.css
+   5 FONT STYLES: change <html data-font="1..5"> in index.html
+   ===================================================== */
+
+/* ---------- Font style 1 (default): Bold Tech ---------- */
 :root {
     --bg: #070707;
     --red: #ff2a1a;
@@ -5,10 +11,56 @@
     --text: #f4f1ee;
     --muted: #a5a0a0;
     --line: rgba(255, 255, 255, .1);
+
     --head: "Archivo", sans-serif;
+    --head-weight: 900;
     --body: "Inter", sans-serif;
+    --ui: "Poppins", sans-serif;
+    --accent: "Montserrat", sans-serif;
+    --mono: "JetBrains Mono", monospace;
 }
 
+/* ---------- Font style 2: Poppins Modern ---------- */
+html[data-font="2"] {
+    --head: "Poppins", sans-serif;
+    --head-weight: 800;
+    --body: "Poppins", sans-serif;
+    --ui: "Poppins", sans-serif;
+    --accent: "Poppins", sans-serif;
+    --mono: "JetBrains Mono", monospace;
+}
+
+/* ---------- Font style 3: Montserrat Bold ---------- */
+html[data-font="3"] {
+    --head: "Montserrat", sans-serif;
+    --head-weight: 900;
+    --body: "Inter", sans-serif;
+    --ui: "Montserrat", sans-serif;
+    --accent: "Montserrat", sans-serif;
+    --mono: "JetBrains Mono", monospace;
+}
+
+/* ---------- Font style 4: Inter Clean ---------- */
+html[data-font="4"] {
+    --head: "Inter", sans-serif;
+    --head-weight: 800;
+    --body: "Inter", sans-serif;
+    --ui: "Inter", sans-serif;
+    --accent: "Inter", sans-serif;
+    --mono: "Inter", sans-serif;
+}
+
+/* ---------- Font style 5: Code Style ---------- */
+html[data-font="5"] {
+    --head: "JetBrains Mono", monospace;
+    --head-weight: 800;
+    --body: "JetBrains Mono", monospace;
+    --ui: "JetBrains Mono", monospace;
+    --accent: "JetBrains Mono", monospace;
+    --mono: "JetBrains Mono", monospace;
+}
+
+/* ---------- Reset ---------- */
 * {
     margin: 0;
     padding: 0;
@@ -75,7 +127,7 @@ ul {
 
 #loader .count {
     font-family: var(--head);
-    font-weight: 800;
+    font-weight: var(--head-weight);
     font-size: clamp(4rem, 16vw, 9rem);
     line-height: 1;
     text-shadow: 0 0 40px rgba(255, 42, 26, .8);
@@ -83,6 +135,7 @@ ul {
 
 #loader p {
     margin-top: 14px;
+    font-family: var(--mono);
     font-size: .72rem;
     letter-spacing: .3em;
     text-transform: uppercase;
@@ -117,9 +170,10 @@ header {
 }
 
 .logo {
-    font-family: var(--head);
+    font-family: var(--accent);
     font-weight: 800;
     font-size: 1.15rem;
+    letter-spacing: .5px;
 }
 
 .logo::first-letter {
@@ -133,6 +187,8 @@ header {
 
 .nav-links a {
     position: relative;
+    font-family: var(--accent);
+    font-weight: 600;
     font-size: .72rem;
     text-transform: uppercase;
     letter-spacing: .18em;
@@ -163,6 +219,7 @@ header {
     padding: 11px 24px;
     border-radius: 999px;
     background: var(--red);
+    font-family: var(--ui);
     font-size: .72rem;
     font-weight: 700;
     letter-spacing: .15em;
@@ -201,7 +258,7 @@ header {
 }
 
 .hero h1 {
-    font-family: var(--head);
+    font-family: var(--ui);
     font-size: clamp(1rem, 2vw, 1.25rem);
     font-weight: 600;
     color: var(--muted);
@@ -210,9 +267,10 @@ header {
 .hero h1 span {
     display: block;
     margin-top: 6px;
-    font-size: clamp(2.6rem, 7vw, 5.4rem);
-    font-weight: 900;
-    line-height: .98;
+    font-family: var(--head);
+    font-size: clamp(2.4rem, 6.5vw, 5rem);
+    font-weight: var(--head-weight);
+    line-height: 1;
     text-transform: uppercase;
     color: #fff;
     text-shadow: 0 0 40px rgba(255, 42, 26, .45);
@@ -220,9 +278,10 @@ header {
 
 .hero h2 {
     margin: 18px 0 14px;
+    font-family: var(--mono);
     font-size: .8rem;
-    font-weight: 700;
-    letter-spacing: .3em;
+    font-weight: 600;
+    letter-spacing: .22em;
     text-transform: uppercase;
     color: var(--red);
 }
@@ -245,6 +304,7 @@ header {
     border-radius: 999px;
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, .04);
+    font-family: var(--ui);
     font-size: .72rem;
     font-weight: 700;
     letter-spacing: .15em;
@@ -265,10 +325,11 @@ header {
     box-shadow: 0 0 28px rgba(255, 42, 26, .55);
 }
 
+/* ---------- Hero photo ---------- */
 .hero-visual {
     position: relative;
     display: grid;
-    place-items: end center;
+    place-items: center;
     min-height: 420px;
 }
 
@@ -286,10 +347,24 @@ header {
 
 .hero-visual img {
     position: relative;
-    max-width: 100%;
-    max-height: 560px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 30px rgba(255, 42, 26, .5));
+    width: min(100%, 440px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 60%;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 42, 26, .55);
+    box-shadow:
+        0 0 70px rgba(255, 42, 26, .45),
+        0 24px 60px rgba(0, 0, 0, .6);
+    filter: saturate(1.1) contrast(1.05);
+    transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.hero-visual img:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        0 0 100px rgba(255, 42, 26, .7),
+        0 30px 70px rgba(0, 0, 0, .7);
 }
 
 @keyframes pulse {
@@ -308,9 +383,9 @@ header {
 
 .section>h2 {
     font-family: var(--head);
-    font-size: clamp(2.2rem, 6vw, 4.2rem);
-    font-weight: 900;
-    line-height: 1;
+    font-size: clamp(2rem, 5.5vw, 3.8rem);
+    font-weight: var(--head-weight);
+    line-height: 1.05;
     text-transform: uppercase;
     margin-bottom: 36px;
 }
@@ -351,16 +426,18 @@ header {
 }
 
 .card h3 {
-    font-family: var(--head);
+    font-family: var(--ui);
     font-size: 1.35rem;
-    font-weight: 800;
+    font-weight: 700;
     margin-bottom: 8px;
 }
 
 .card h4 {
     margin: 18px 0 10px;
+    font-family: var(--mono);
     font-size: .7rem;
-    letter-spacing: .22em;
+    font-weight: 600;
+    letter-spacing: .15em;
     text-transform: uppercase;
     color: var(--red);
 }
@@ -383,7 +460,8 @@ header {
     border-radius: 999px;
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, .04);
-    font-size: .8rem;
+    font-family: var(--mono);
+    font-size: .75rem;
 }
 
 .card li:hover {
@@ -394,6 +472,7 @@ header {
 .card>a {
     display: inline-block;
     margin-top: 20px;
+    font-family: var(--ui);
     color: var(--red-2);
     font-weight: 600;
     transition: letter-spacing .3s;
@@ -401,6 +480,39 @@ header {
 
 .card>a:hover {
     letter-spacing: .06em;
+}
+
+/* ---------- About ---------- */
+.about-card {
+    max-width: 820px;
+    padding: 40px;
+}
+
+.about-card p {
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-card p:last-child {
+    margin-bottom: 0;
+}
+
+.about-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 6px 0 24px;
+}
+
+.about-meta span {
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .04);
+    font-family: var(--mono);
+    font-size: .75rem;
+    color: var(--text);
 }
 
 /* ---------- Contact ---------- */
@@ -421,6 +533,7 @@ header {
 footer {
     padding: 30px 16px;
     text-align: center;
+    font-family: var(--mono);
     color: var(--muted);
     font-size: .8rem;
     border-top: 1px solid var(--line);
